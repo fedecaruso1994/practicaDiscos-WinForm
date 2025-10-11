@@ -35,7 +35,13 @@ namespace Negocio
                     aux.Titulo = (string)lector["Titulo"];
                     aux.FechaLanzamiento = (DateTime)lector["FechaLanzamiento"];
                     aux.CantidadCanciones = (int)lector["CantidadCanciones"];
-                    aux.UrlImagenTapa = (string)lector["UrlImagenTapa"];
+
+                    //if(!(lector.IsDBNull(lector.GetOrdinal("UrlImagenTapa"))))
+                    //    aux.UrlImagenTapa = (string)lector["UrlImagenTapa"];
+
+                    if (!(lector["UrlImagenTapa"] is DBNull))
+                        aux.UrlImagenTapa = (string)lector["UrlImagenTapa"];
+
                     aux.Artista = new Artista();
                     aux.Artista.Nombre = (string)lector["Artista"];
                     aux.Genero = new Genero();
@@ -60,10 +66,11 @@ namespace Negocio
 
             try
             {
-                accesoDatos.SetearConsulta("Insert into DISCOS (Titulo, FechaLanzamiento, CantidadCanciones, IdGenero , IdArtista ) values ( '" + nuevo.Titulo + "' ,'" + nuevo.FechaLanzamiento + "', " + nuevo.CantidadCanciones + ", @IdGenero, @IdArtista)");
+                accesoDatos.SetearConsulta("Insert into DISCOS (Titulo, FechaLanzamiento, CantidadCanciones, IdGenero , IdArtista, UrlImagenTapa) values ( '" + nuevo.Titulo + "' ,'" + nuevo.FechaLanzamiento + "', " + nuevo.CantidadCanciones + ", @IdGenero, @IdArtista, @UrlImagenTapa)");
                 accesoDatos.SetearParametro("@IdGenero", nuevo.Genero.Id);
                 accesoDatos.SetearParametro("@IdArtista", nuevo.Artista.Id);
-;                accesoDatos.EjecutarAccion();
+                accesoDatos.SetearParametro("@UrlImagenTapa", nuevo.UrlImagenTapa);
+;               accesoDatos.EjecutarAccion();
             }
             catch (Exception ex)
             {

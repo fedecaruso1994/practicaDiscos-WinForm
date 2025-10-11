@@ -38,10 +38,13 @@
             // dataGridDiscos
             // 
             this.dataGridDiscos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridDiscos.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dataGridDiscos.Location = new System.Drawing.Point(12, 49);
+            this.dataGridDiscos.MultiSelect = false;
             this.dataGridDiscos.Name = "dataGridDiscos";
             this.dataGridDiscos.RowHeadersWidth = 62;
             this.dataGridDiscos.RowTemplate.Height = 28;
+            this.dataGridDiscos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridDiscos.Size = new System.Drawing.Size(962, 296);
             this.dataGridDiscos.TabIndex = 0;
             this.dataGridDiscos.SelectionChanged += new System.EventHandler(this.dataGridDiscos_SelectionChanged);

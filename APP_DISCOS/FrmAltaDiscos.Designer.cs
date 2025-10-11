@@ -40,6 +40,10 @@
             this.lblGenero = new System.Windows.Forms.Label();
             this.cboArtista = new System.Windows.Forms.ComboBox();
             this.cboGenero = new System.Windows.Forms.ComboBox();
+            this.txtUrlImagenTapa = new System.Windows.Forms.TextBox();
+            this.lblUrlImagen = new System.Windows.Forms.Label();
+            this.pictureTapa = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureTapa)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitulo
@@ -74,18 +78,18 @@
             this.textBoxTitulo.Location = new System.Drawing.Point(226, 67);
             this.textBoxTitulo.Name = "textBoxTitulo";
             this.textBoxTitulo.Size = new System.Drawing.Size(157, 26);
-            this.textBoxTitulo.TabIndex = 3;
+            this.textBoxTitulo.TabIndex = 0;
             // 
             // textBoxCanciones
             // 
             this.textBoxCanciones.Location = new System.Drawing.Point(226, 120);
             this.textBoxCanciones.Name = "textBoxCanciones";
             this.textBoxCanciones.Size = new System.Drawing.Size(157, 26);
-            this.textBoxCanciones.TabIndex = 5;
+            this.textBoxCanciones.TabIndex = 1;
             // 
             // BtnAceptar
             // 
-            this.BtnAceptar.Location = new System.Drawing.Point(120, 328);
+            this.BtnAceptar.Location = new System.Drawing.Point(111, 364);
             this.BtnAceptar.Name = "BtnAceptar";
             this.BtnAceptar.Size = new System.Drawing.Size(119, 46);
             this.BtnAceptar.TabIndex = 6;
@@ -95,7 +99,7 @@
             // 
             // BtnCancelar
             // 
-            this.BtnCancelar.Location = new System.Drawing.Point(315, 328);
+            this.BtnCancelar.Location = new System.Drawing.Point(305, 364);
             this.BtnCancelar.Name = "BtnCancelar";
             this.BtnCancelar.Size = new System.Drawing.Size(119, 46);
             this.BtnCancelar.TabIndex = 7;
@@ -109,12 +113,12 @@
             this.dateTimeLanzamiento.Location = new System.Drawing.Point(226, 165);
             this.dateTimeLanzamiento.Name = "dateTimeLanzamiento";
             this.dateTimeLanzamiento.Size = new System.Drawing.Size(157, 26);
-            this.dateTimeLanzamiento.TabIndex = 8;
+            this.dateTimeLanzamiento.TabIndex = 2;
             // 
             // lblArtista
             // 
             this.lblArtista.AutoSize = true;
-            this.lblArtista.Location = new System.Drawing.Point(111, 220);
+            this.lblArtista.Location = new System.Drawing.Point(107, 220);
             this.lblArtista.Name = "lblArtista";
             this.lblArtista.Size = new System.Drawing.Size(59, 20);
             this.lblArtista.TabIndex = 10;
@@ -123,7 +127,7 @@
             // lblGenero
             // 
             this.lblGenero.AutoSize = true;
-            this.lblGenero.Location = new System.Drawing.Point(111, 270);
+            this.lblGenero.Location = new System.Drawing.Point(107, 270);
             this.lblGenero.Name = "lblGenero";
             this.lblGenero.Size = new System.Drawing.Size(67, 20);
             this.lblGenero.TabIndex = 12;
@@ -136,7 +140,7 @@
             this.cboArtista.Location = new System.Drawing.Point(226, 217);
             this.cboArtista.Name = "cboArtista";
             this.cboArtista.Size = new System.Drawing.Size(157, 28);
-            this.cboArtista.TabIndex = 15;
+            this.cboArtista.TabIndex = 3;
             // 
             // cboGenero
             // 
@@ -145,13 +149,42 @@
             this.cboGenero.Location = new System.Drawing.Point(226, 267);
             this.cboGenero.Name = "cboGenero";
             this.cboGenero.Size = new System.Drawing.Size(156, 28);
-            this.cboGenero.TabIndex = 16;
+            this.cboGenero.TabIndex = 4;
+            // 
+            // txtUrlImagenTapa
+            // 
+            this.txtUrlImagenTapa.Location = new System.Drawing.Point(226, 314);
+            this.txtUrlImagenTapa.Name = "txtUrlImagenTapa";
+            this.txtUrlImagenTapa.Size = new System.Drawing.Size(157, 26);
+            this.txtUrlImagenTapa.TabIndex = 5;
+            this.txtUrlImagenTapa.Leave += new System.EventHandler(this.txtUrlImagen_Leave);
+            // 
+            // lblUrlImagen
+            // 
+            this.lblUrlImagen.AutoSize = true;
+            this.lblUrlImagen.Location = new System.Drawing.Point(107, 317);
+            this.lblUrlImagen.Name = "lblUrlImagen";
+            this.lblUrlImagen.Size = new System.Drawing.Size(91, 20);
+            this.lblUrlImagen.TabIndex = 17;
+            this.lblUrlImagen.Text = "Url Imagen:";
+            // 
+            // pictureTapa
+            // 
+            this.pictureTapa.Location = new System.Drawing.Point(534, 67);
+            this.pictureTapa.Name = "pictureTapa";
+            this.pictureTapa.Size = new System.Drawing.Size(309, 276);
+            this.pictureTapa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureTapa.TabIndex = 19;
+            this.pictureTapa.TabStop = false;
             // 
             // FrmAltaDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(528, 435);
+            this.ClientSize = new System.Drawing.Size(969, 435);
+            this.Controls.Add(this.pictureTapa);
+            this.Controls.Add(this.txtUrlImagenTapa);
+            this.Controls.Add(this.lblUrlImagen);
             this.Controls.Add(this.cboGenero);
             this.Controls.Add(this.cboArtista);
             this.Controls.Add(this.lblGenero);
@@ -167,6 +200,7 @@
             this.Name = "FrmAltaDiscos";
             this.Text = "Nuevo Disco";
             this.Load += new System.EventHandler(this.FrmAltaDiscos_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureTapa)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -186,5 +220,8 @@
         private System.Windows.Forms.Label lblGenero;
         private System.Windows.Forms.ComboBox cboArtista;
         private System.Windows.Forms.ComboBox cboGenero;
+        private System.Windows.Forms.TextBox txtUrlImagenTapa;
+        private System.Windows.Forms.Label lblUrlImagen;
+        private System.Windows.Forms.PictureBox pictureTapa;
     }
 }

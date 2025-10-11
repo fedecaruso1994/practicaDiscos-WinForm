@@ -23,14 +23,25 @@ namespace APP_DISCOS
 
         private void frmDiscos_Load(object sender, EventArgs e)
         {
-            
-            DiscoNegocio discoNegocio = new DiscoNegocio();
-            listaDiscos = discoNegocio.Listar();
-            dataGridDiscos.DataSource = listaDiscos;
-            dataGridDiscos.Columns["UrlImagenTapa"].Visible = false;
-            cargarImagen(listaDiscos[0].UrlImagenTapa);
-
+            cargar();
         }
+
+        private void cargar() {
+            DiscoNegocio discoNegocio = new DiscoNegocio();
+            try
+            {
+                listaDiscos = discoNegocio.Listar();
+                dataGridDiscos.DataSource = listaDiscos;
+                dataGridDiscos.Columns["UrlImagenTapa"].Visible = false;
+                cargarImagen(listaDiscos[0].UrlImagenTapa);
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
 
         private void dataGridDiscos_SelectionChanged(object sender, EventArgs e)
         {
@@ -54,6 +65,8 @@ namespace APP_DISCOS
         {
             FrmAltaDiscos frmAltaDiscos = new FrmAltaDiscos();
             frmAltaDiscos.ShowDialog();
+            cargar();
+
         }
     }
 }
