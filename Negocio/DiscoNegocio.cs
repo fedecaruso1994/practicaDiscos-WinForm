@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient; //TENGO QUE INCLUIR ESTA LIBRERIA PARA TRABAJAR CON SQL
+using Dominio; // Hago accesible las clases de otro proyecto. 
 
-namespace APP_DISCOS
+namespace Negocio
 {
-    internal class DiscoNegocio //CLASE DE ACCESO A DATOS
+    public class DiscoNegocio //CLASE DE ACCESO A DATOS
     {
         public List<Disco> Listar()
         {
@@ -20,7 +21,7 @@ namespace APP_DISCOS
             {
                 conexion.ConnectionString = "server=.\\SQLEXPRESS; database=DISCOS_DB; integrated security=true;"; //Configuro la conexion a BBDD
                 comando.CommandType = System.Data.CommandType.Text;
-                comando.CommandText = "SELECT Titulo, FechaLanzamiento, CantidadCanciones FROM DISCOS"; //Aqui es donde le paso la consulta SQL
+                comando.CommandText = "Select D.Titulo, A.Nombre as Artista, G.Descripcion as Genero, D.FechaLanzamiento, D.CantidadCanciones, D.UrlImagenTapa From DISCOS D, ARTISTA A, GENEROS G Where D.IdArtista = A.Id And D.IdGenero = G.Id;"; //Aqui es donde le paso la consulta SQL
                 comando.Connection = conexion; // El comando que yo le cargué antes (la query) lo voy a ejecutar en la coxxion que le cargue antes
 
                 conexion.Open();
@@ -34,7 +35,11 @@ namespace APP_DISCOS
                     aux.Titulo = (string)lector["Titulo"];
                     aux.FechaLanzamiento = (DateTime)lector["FechaLanzamiento"];
                     aux.CantidadCanciones = (int)lector["CantidadCanciones"];
-                    
+                    aux.UrlImagenTapa = (string)lector["UrlImagenTapa"];
+                    aux.Artista = new Artista();
+                    aux.Artista.Nombre = (string)lector["Artista"];
+                    aux.Genero = new Genero();
+                    aux.Genero.Descripcion = (string)lector["Genero"];
                     listaDiscos.Add(aux);
          
                 }
@@ -47,5 +52,32 @@ namespace APP_DISCOS
             }
 
         }
+
+        public void Agregar(Disco nuevo)
+
+        {
+            AccesoDatos accesoDatos = new AccesoDatos();
+
+            try
+            {
+                accesoDatos.SetearConsulta("Insert into DISCOS (Titulo, FechaLanzamiento, CantidadCanciones, IdGenero , IdArtista ) values ( '" + nuevo.Titulo + "' ,'" + nuevo.FechaLanzamiento + "', " + nuevo.CantidadCanciones + ", @IdGenero, @IdArtista)");
+                accesoDatos.SetearParametro("@IdGenero", nuevo.Genero.Id);
+                accesoDatos.SetearParametro("@IdArtista", nuevo.Artista.Id);
+;                accesoDatos.EjecutarAccion();
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally
+            {
+                accesoDatos.CerrarConexion();
+            }
+        }
+        public void Modificar(Disco modificar) { 
+        
+        }
+
     }
 }

@@ -29,29 +29,55 @@
         private void InitializeComponent()
         {
             this.dataGridDiscos = new System.Windows.Forms.DataGridView();
+            this.pictureTapa = new System.Windows.Forms.PictureBox();
+            this.BtnAgregar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridDiscos)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureTapa)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridDiscos
             // 
             this.dataGridDiscos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridDiscos.Location = new System.Drawing.Point(0, 0);
+            this.dataGridDiscos.Location = new System.Drawing.Point(12, 49);
             this.dataGridDiscos.Name = "dataGridDiscos";
             this.dataGridDiscos.RowHeadersWidth = 62;
             this.dataGridDiscos.RowTemplate.Height = 28;
-            this.dataGridDiscos.Size = new System.Drawing.Size(646, 296);
+            this.dataGridDiscos.Size = new System.Drawing.Size(962, 296);
             this.dataGridDiscos.TabIndex = 0;
+            this.dataGridDiscos.SelectionChanged += new System.EventHandler(this.dataGridDiscos_SelectionChanged);
+            // 
+            // pictureTapa
+            // 
+            this.pictureTapa.Location = new System.Drawing.Point(1016, 49);
+            this.pictureTapa.Name = "pictureTapa";
+            this.pictureTapa.Size = new System.Drawing.Size(328, 296);
+            this.pictureTapa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureTapa.TabIndex = 1;
+            this.pictureTapa.TabStop = false;
+            // 
+            // BtnAgregar
+            // 
+            this.BtnAgregar.Location = new System.Drawing.Point(12, 369);
+            this.BtnAgregar.Name = "BtnAgregar";
+            this.BtnAgregar.Size = new System.Drawing.Size(152, 49);
+            this.BtnAgregar.TabIndex = 2;
+            this.BtnAgregar.Text = "Agregar";
+            this.BtnAgregar.UseVisualStyleBackColor = true;
+            this.BtnAgregar.Click += new System.EventHandler(this.BtnAgregar_Click);
             // 
             // frmDiscos
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1359, 430);
+            this.Controls.Add(this.BtnAgregar);
+            this.Controls.Add(this.pictureTapa);
             this.Controls.Add(this.dataGridDiscos);
             this.Name = "frmDiscos";
             this.Text = "Discos";
             this.Load += new System.EventHandler(this.frmDiscos_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridDiscos)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureTapa)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -59,6 +85,8 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridDiscos;
+        private System.Windows.Forms.PictureBox pictureTapa;
+        private System.Windows.Forms.Button BtnAgregar;
     }
 }
 
