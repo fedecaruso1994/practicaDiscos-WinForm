@@ -25,6 +25,7 @@ namespace Negocio
 
         public void SetearConsulta(string consulta)
         {
+            comando.Parameters.Clear();
             comando.CommandType = System.Data.CommandType.Text;
             comando.CommandText = consulta;
         }

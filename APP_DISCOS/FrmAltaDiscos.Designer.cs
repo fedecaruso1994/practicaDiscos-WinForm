@@ -170,9 +170,9 @@
             // 
             // pictureTapa
             // 
-            this.pictureTapa.Location = new System.Drawing.Point(534, 67);
+            this.pictureTapa.Location = new System.Drawing.Point(516, 55);
             this.pictureTapa.Name = "pictureTapa";
-            this.pictureTapa.Size = new System.Drawing.Size(309, 276);
+            this.pictureTapa.Size = new System.Drawing.Size(383, 343);
             this.pictureTapa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureTapa.TabIndex = 19;
             this.pictureTapa.TabStop = false;

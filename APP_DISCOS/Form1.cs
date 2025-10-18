@@ -33,6 +33,7 @@ namespace APP_DISCOS
                 listaDiscos = discoNegocio.Listar();
                 dataGridDiscos.DataSource = listaDiscos;
                 dataGridDiscos.Columns["UrlImagenTapa"].Visible = false;
+                dataGridDiscos.Columns["Id"].Visible = false;
                 cargarImagen(listaDiscos[0].UrlImagenTapa);
             }
             catch (Exception ex)
@@ -67,6 +68,35 @@ namespace APP_DISCOS
             frmAltaDiscos.ShowDialog();
             cargar();
 
+        }
+
+        private void BtnModificar_Click(object sender, EventArgs e)
+        {
+            Disco seleccionado = (Disco)dataGridDiscos.CurrentRow.DataBoundItem;
+
+            FrmAltaDiscos frmModificar = new FrmAltaDiscos(seleccionado);
+            frmModificar.ShowDialog();
+            cargar();
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {   
+            DiscoNegocio discoNegocio = new DiscoNegocio();
+            try
+            {
+                DialogResult confirmacion = MessageBox.Show("¿Confirmar eliminación?", "Eliminar", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if(confirmacion == DialogResult.Yes) { 
+                    Disco seleccionado = (Disco)dataGridDiscos.CurrentRow.DataBoundItem;
+                    discoNegocio.Eliminar(seleccionado.Id);
+                    cargar();
+                }
+
+          
+            }
+            catch (Exception ex )
+            {
+                MessageBox.Show(ex.ToString());
+            }
         }
     }
 }
