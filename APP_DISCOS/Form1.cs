@@ -122,12 +122,19 @@ namespace APP_DISCOS
 
         private void btnFiltro_Click(object sender, EventArgs e)
         {
-            List<Disco> listaFiltrada;
-            string filtro = txbFiltro.Text;
+            
 
-            if (filtro != "")
+
+        }
+
+        private void txbFiltro_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            List<Disco> listaFiltrada;
+            string filtro = txbFiltro.Text.Trim();
+
+            if (filtro.Length  >= 2)
             {
-                listaFiltrada = listaDiscos.FindAll(disco => disco.Titulo.ToUpper().Contains(filtro.ToUpper()) || disco.Artista.Nombre.ToUpper().Contains(filtro.ToUpper()) || disco.Genero.Descripcion.ToUpper().Contains(filtro.ToUpper()));
+                listaFiltrada = listaDiscos.FindAll(disco => disco.Titulo.ToUpper().Contains(filtro.ToUpper().Trim()) || disco.Artista.Nombre.ToUpper().Contains(filtro.ToUpper()) || disco.Genero.Descripcion.ToUpper().Contains(filtro.ToUpper()));
             }
             else
             {
@@ -137,8 +144,6 @@ namespace APP_DISCOS
             dataGridDiscos.DataSource = null;
             dataGridDiscos.DataSource = listaFiltrada;
             ocultarColumnas();
-
-
         }
     }
 }

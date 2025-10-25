@@ -46,7 +46,7 @@
             this.dataGridDiscos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridDiscos.EditMode = System.Windows.Forms.DataGridViewEditMode.EditProgrammatically;
             this.dataGridDiscos.Location = new System.Drawing.Point(11, 50);
-            this.dataGridDiscos.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.dataGridDiscos.Margin = new System.Windows.Forms.Padding(2);
             this.dataGridDiscos.MultiSelect = false;
             this.dataGridDiscos.Name = "dataGridDiscos";
             this.dataGridDiscos.RowHeadersWidth = 62;
@@ -59,7 +59,7 @@
             // pictureTapa
             // 
             this.pictureTapa.Location = new System.Drawing.Point(680, 50);
-            this.pictureTapa.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.pictureTapa.Margin = new System.Windows.Forms.Padding(2);
             this.pictureTapa.Name = "pictureTapa";
             this.pictureTapa.Size = new System.Drawing.Size(219, 192);
             this.pictureTapa.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -69,7 +69,7 @@
             // BtnAgregar
             // 
             this.BtnAgregar.Location = new System.Drawing.Point(8, 257);
-            this.BtnAgregar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.BtnAgregar.Margin = new System.Windows.Forms.Padding(2);
             this.BtnAgregar.Name = "BtnAgregar";
             this.BtnAgregar.Size = new System.Drawing.Size(101, 32);
             this.BtnAgregar.TabIndex = 2;
@@ -80,7 +80,7 @@
             // btnModificar
             // 
             this.btnModificar.Location = new System.Drawing.Point(122, 257);
-            this.btnModificar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnModificar.Margin = new System.Windows.Forms.Padding(2);
             this.btnModificar.Name = "btnModificar";
             this.btnModificar.Size = new System.Drawing.Size(104, 32);
             this.btnModificar.TabIndex = 3;
@@ -91,7 +91,7 @@
             // btnEliminar
             // 
             this.btnEliminar.Location = new System.Drawing.Point(241, 257);
-            this.btnEliminar.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEliminar.Margin = new System.Windows.Forms.Padding(2);
             this.btnEliminar.Name = "btnEliminar";
             this.btnEliminar.Size = new System.Drawing.Size(104, 32);
             this.btnEliminar.TabIndex = 4;
@@ -102,7 +102,7 @@
             // btnEliminarLogico
             // 
             this.btnEliminarLogico.Location = new System.Drawing.Point(360, 257);
-            this.btnEliminarLogico.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.btnEliminarLogico.Margin = new System.Windows.Forms.Padding(2);
             this.btnEliminarLogico.Name = "btnEliminarLogico";
             this.btnEliminarLogico.Size = new System.Drawing.Size(104, 32);
             this.btnEliminarLogico.TabIndex = 5;
@@ -115,7 +115,7 @@
             this.lblFiltro.AutoSize = true;
             this.lblFiltro.Location = new System.Drawing.Point(12, 25);
             this.lblFiltro.Name = "lblFiltro";
-            this.lblFiltro.Size = new System.Drawing.Size(48, 20);
+            this.lblFiltro.Size = new System.Drawing.Size(32, 13);
             this.lblFiltro.TabIndex = 6;
             this.lblFiltro.Text = "Filtro:";
             // 
@@ -125,6 +125,7 @@
             this.txbFiltro.Name = "txbFiltro";
             this.txbFiltro.Size = new System.Drawing.Size(283, 20);
             this.txbFiltro.TabIndex = 7;
+            this.txbFiltro.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txbFiltro_KeyPress);
             // 
             // btnFiltro
             // 
@@ -150,7 +151,7 @@
             this.Controls.Add(this.BtnAgregar);
             this.Controls.Add(this.pictureTapa);
             this.Controls.Add(this.dataGridDiscos);
-            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.Margin = new System.Windows.Forms.Padding(2);
             this.Name = "frmDiscos";
             this.Text = "Discos";
             this.Load += new System.EventHandler(this.frmDiscos_Load);
