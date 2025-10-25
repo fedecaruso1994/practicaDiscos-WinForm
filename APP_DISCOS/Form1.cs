@@ -5,6 +5,7 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -32,8 +33,7 @@ namespace APP_DISCOS
             {
                 listaDiscos = discoNegocio.Listar();
                 dataGridDiscos.DataSource = listaDiscos;
-                dataGridDiscos.Columns["UrlImagenTapa"].Visible = false;
-                dataGridDiscos.Columns["Id"].Visible = false;
+                ocultarColumnas();
                 cargarImagen(listaDiscos[0].UrlImagenTapa);
             }
             catch (Exception ex)
@@ -43,12 +43,18 @@ namespace APP_DISCOS
             }
         }
 
-
+        private void ocultarColumnas()
+        {
+            dataGridDiscos.Columns["UrlImagenTapa"].Visible = false;
+            dataGridDiscos.Columns["Id"].Visible = false;
+        } 
         private void dataGridDiscos_SelectionChanged(object sender, EventArgs e)
         {
-            
-            Disco seleccionado = (Disco)dataGridDiscos.CurrentRow.DataBoundItem; //Capturo el objeto de la fila seleccionada (current row) y lo casteo a un Disco 
-            cargarImagen(seleccionado.UrlImagenTapa);
+            if(dataGridDiscos.CurrentRow != null)
+            {
+                Disco seleccionado = (Disco)dataGridDiscos.CurrentRow.DataBoundItem; //Capturo el objeto de la fila seleccionada (current row) y lo casteo a un Disco 
+                cargarImagen(seleccionado.UrlImagenTapa);
+            }
         }
 
         private void cargarImagen(string imagen)
@@ -80,23 +86,59 @@ namespace APP_DISCOS
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
-        {   
+        {
+            eliminar();
+        }
+
+        private void btnEliminarLogico_Click(object sender, EventArgs e)
+        {
+            eliminar(true);
+        }
+
+        private void eliminar(bool logico = false)
+        {
             DiscoNegocio discoNegocio = new DiscoNegocio();
             try
             {
                 DialogResult confirmacion = MessageBox.Show("¿Confirmar eliminación?", "Eliminar", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if(confirmacion == DialogResult.Yes) { 
+                if (confirmacion == DialogResult.Yes)
+                {
                     Disco seleccionado = (Disco)dataGridDiscos.CurrentRow.DataBoundItem;
-                    discoNegocio.Eliminar(seleccionado.Id);
+                    if (logico)
+                       discoNegocio.EliminarLogico(seleccionado.Id);
+                    else 
+                        discoNegocio.Eliminar(seleccionado.Id);
+
                     cargar();
                 }
 
-          
+
             }
-            catch (Exception ex )
+            catch (Exception ex)
             {
                 MessageBox.Show(ex.ToString());
             }
+        }
+
+        private void btnFiltro_Click(object sender, EventArgs e)
+        {
+            List<Disco> listaFiltrada;
+            string filtro = txbFiltro.Text;
+
+            if (filtro != "")
+            {
+                listaFiltrada = listaDiscos.FindAll(disco => disco.Titulo.ToUpper().Contains(filtro.ToUpper()) || disco.Artista.Nombre.ToUpper().Contains(filtro.ToUpper()) || disco.Genero.Descripcion.ToUpper().Contains(filtro.ToUpper()));
+            }
+            else
+            {
+                listaFiltrada = listaDiscos;
+            }
+
+            dataGridDiscos.DataSource = null;
+            dataGridDiscos.DataSource = listaFiltrada;
+            ocultarColumnas();
+
+
         }
     }
 }

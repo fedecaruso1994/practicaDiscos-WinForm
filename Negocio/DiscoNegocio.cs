@@ -24,7 +24,7 @@ namespace Negocio
                 comando.CommandText = @"Select D.Titulo, A.Nombre as Artista, G.Descripcion as Genero, D.FechaLanzamiento, D.CantidadCanciones, D.UrlImagenTapa,
                                         D.IdArtista, D.IdGenero , D.Id 
                                         From DISCOS D, ARTISTA A, GENEROS G 
-                                        Where D.IdArtista = A.Id And D.IdGenero = G.Id"; //Aqui es donde le paso la consulta SQL
+                                        Where D.IdArtista = A.Id And D.IdGenero = G.Id And D.Activo = 1"; //Aqui es donde le paso la consulta SQL
                 comando.Connection = conexion; // El comando que yo le cargué antes (la query) lo voy a ejecutar en la coxxion que le cargue antes
 
                 conexion.Open();
@@ -137,6 +137,27 @@ namespace Negocio
             }
         }
 
+        public void EliminarLogico(int id)
+        {
+            AccesoDatos accesoDatos = new AccesoDatos();
+            try
+            {
+                accesoDatos.SetearConsulta("Update DISCOS set Activo = 0 Where id = @Id");
+                accesoDatos.SetearParametro("@Id", id);
+                accesoDatos.EjecutarAccion();
+
+
+
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
+            finally{
+                accesoDatos.CerrarConexion();
+            }
+        }
 
     }
 }
